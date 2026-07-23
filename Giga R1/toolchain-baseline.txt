@@ -1,0 +1,10 @@
+# Known starting point for reproducible course builds.
+# Checked: 2026-07-22
+
+arduino-cli=1.5.0
+core=arduino:mbed_giga@4.6.0
+fqbn=arduino:mbed_giga:giga
+
+# This is a baseline, not a claim that later versions are unsuitable.
+# Upgrade deliberately, compile every lesson, run the hardware smoke tests,
+# and record the new known-good tuple before changing this file.

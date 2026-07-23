@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Arduino: compile active sketch folder",
+      "type": "shell",
+      "command": "${env:HOME}/.local/bin/arduino-cli",
+      "args": [
+        "compile",
+        "--warnings",
+        "all",
+        "--libraries",
+        "${workspaceFolder}/Giga R1/libraries",
+        "--build-path",
+        "${workspaceFolder}/Giga R1/build/vscode/${fileBasenameNoExtension}",
+        "--fqbn",
+        "arduino:mbed_giga:giga",
+        "${fileDirname}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Arduino: test host policies",
+      "type": "shell",
+      "command": "make",
+      "args": [
+        "-C",
+        "${workspaceFolder}/Giga R1",
+        "test-host"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${env:HOME}/.local/bin:${env:PATH}"
+        }
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Arduino: verify entire course",
+      "type": "shell",
+      "command": "make",
+      "args": [
+        "-C",
+        "${workspaceFolder}/Giga R1",
+        "verify"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${env:HOME}/.local/bin:${env:PATH}"
+        }
+      },
+      "problemMatcher": "$gcc",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

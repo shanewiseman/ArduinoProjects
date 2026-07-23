@@ -1,0 +1,60 @@
+{
+  "env": {
+    "gigaCore": "${env:HOME}/.arduino15/packages/arduino/hardware/mbed_giga/4.6.0/cores/arduino",
+    "gigaVariant": "${env:HOME}/.arduino15/packages/arduino/hardware/mbed_giga/4.6.0/variants/GIGA",
+    "armCompiler": "${env:HOME}/.arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++"
+  },
+  "configurations": [
+    {
+      "name": "Arduino GIGA R1 M7 (core 4.6.0)",
+      "compilerPath": "${armCompiler}",
+      "compilerArgs": [
+        "-mcpu=cortex-m7",
+        "-mfloat-abi=softfp",
+        "-mfpu=fpv5-d16",
+        "-mthumb",
+        "-iprefix${gigaCore}",
+        "@${gigaVariant}/defines.txt",
+        "@${gigaVariant}/includes.txt"
+      ],
+      "includePath": [
+        "${workspaceFolder}/Giga R1/libraries/**",
+        "${gigaVariant}",
+        "${gigaCore}/**"
+      ],
+      "defines": [
+        "ARDUINO=10607",
+        "ARDUINO_GIGA",
+        "ARDUINO_ARCH_MBED_GIGA",
+        "ARDUINO_ARCH_MBED",
+        "ARDUINO_LIBRARY_DISCOVERY_PHASE=0",
+        "CORE_CM7",
+        "TARGET_GIGA",
+        "TARGET_M7",
+        "TARGET_CORTEX_M7",
+        "TARGET_STM32H747xI",
+        "STM32H747xx",
+        "TOOLCHAIN_GCC",
+        "TOOLCHAIN_GCC_ARM",
+        "__CORTEX_M7",
+        "__FPU_PRESENT=1",
+        "CM4_BINARY_START=0x60000000",
+        "CM4_BINARY_END=0x60040000",
+        "CM4_RAM_END=0x60080000"
+      ],
+      "cStandard": "gnu11",
+      "cppStandard": "gnu++14",
+      "intelliSenseMode": "linux-gcc-arm",
+      "browse": {
+        "path": [
+          "${workspaceFolder}/Giga R1/libraries",
+          "${gigaVariant}",
+          "${gigaCore}"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      }
+    }
+  ],
+  "version": 4,
+  "enableConfigurationSquiggles": true
+}
