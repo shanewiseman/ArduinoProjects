@@ -10,9 +10,9 @@
         "--warnings",
         "all",
         "--libraries",
-        "${workspaceFolder}/Giga R1/libraries",
+        "${workspaceFolder}/Giga R1/Learning/libraries",
         "--build-path",
-        "${workspaceFolder}/Giga R1/build/vscode/${fileBasenameNoExtension}",
+        "${workspaceFolder}/Giga R1/Learning/build/vscode/${fileBasenameNoExtension}",
         "--fqbn",
         "arduino:mbed_giga:giga",
         "${fileDirname}"
@@ -28,7 +28,7 @@
       "command": "make",
       "args": [
         "-C",
-        "${workspaceFolder}/Giga R1",
+        "${workspaceFolder}/Giga R1/Learning",
         "test-host"
       ],
       "options": {
@@ -45,7 +45,7 @@
       "command": "make",
       "args": [
         "-C",
-        "${workspaceFolder}/Giga R1",
+        "${workspaceFolder}/Giga R1/Learning",
         "verify"
       ],
       "options": {
