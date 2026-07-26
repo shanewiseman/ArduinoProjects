@@ -76,6 +76,48 @@ arduino-cli upload \
 
 No third-party Arduino library installation is required.
 
+## Host-driven J-Link MCP PASS demonstration
+
+`bridge_pass_demo.py` proves the display path without putting SSD1680 logic or
+the word `PASS` in the GIGA firmware. The Python host creates the initialization
+commands, full-update waveform transfers, white clear image, and a 292 × 126
+`PASS` framebuffer. The temporary communication firmware only executes generic
+GPIO and SPI transactions requested through J-Link MCP.
+
+The demo uses the wiring table above: SPI1 is D13 SCK and D11 MOSI with D10 CS;
+D9 and D8 are explicitly claimed as DC and reset, so the bridge cannot also use
+their overlapping I2C1 function. D7 is verified against both internal pulls and
+must show an asserted-and-returned BUSY cycle for both the clear and PASS
+refreshes.
+Timestamped D7 change events are captured in the bridge queue so MCP round-trip
+latency cannot hide a short BUSY transition.
+
+From the J-Link MCP repository, after starting its GIGA Compose overlays, run:
+
+```sh
+cd /home/swiseman/repositories/j-link_mcp
+
+.venv/bin/python \
+  "../ArduinoProjects/Giga R1/E-Paper/SimpleTextTerminal/bridge_pass_demo.py" \
+  --execute \
+  --probe-serial 000802008248 \
+  --board-serial 0045002B3333511632363530
+```
+
+`--execute` is required because the workflow temporarily replaces the GIGA M7
+image. Before doing so, it backs up and hashes the complete 2 MiB internal
+flash. In a `finally` recovery path it restores that exact backup, verifies all
+bytes through J-Link, compares the boot/protection register snapshot, resets M7
+to run, transiently releases the normally boot-held M4, resumes both cores,
+proves they reconnect, and verifies the MCP audit chain. Successful evidence is
+written to `build/bridge-pass-evidence.json`.
+
+The Waveshare module has no MISO connection. Returned SPI bytes are therefore
+checked only as bridge response-length and SHA-256 evidence; they are explicitly
+not treated as SSD1680 readback. End-to-end display evidence consists of the D7
+BUSY electrical test, both observed refresh cycles, and the retained visible
+`PASS` image.
+
 ## Automated 100-line Bible stream
 
 `stream_bible.sh` compiles the sketch, runs its host tests, uploads the V2 build,
